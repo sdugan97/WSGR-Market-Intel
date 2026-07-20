@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Market Intelligence Initiative — Wilson Sonsini</title>
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Design tokens ─────────────────────────────────────────────────── */
+    :root {
+      --navy: #1e2761;
+      --navy-dark: #151b47;
+      --ice: #cadcfc;
+      --white: #ffffff;
+      --gray-bg: #f5f7fa;
+      --gray-text: #5a6478;
+      --gray-border: #e2e8f0;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --blue-node: #2563eb;
+      --purple-node: #7c3aed;
+      --green-node: #059669;
+      --section-pad: 80px;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(30, 39, 97, 0.08);
+      --shadow-hover: 0 12px 40px rgba(30, 39, 97, 0.14);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Sticky navigation ───────────────────────────────────────────── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-border);
+      box-shadow: 0 1px 8px rgba(30, 39, 97, 0.04);
+    }
+
+    .site-nav__brand {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .site-nav__links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-nav__links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-text);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .site-nav__links a:hover,
+    .site-nav__links a.is-active {
+      color: var(--navy);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    /* ── Section headings ──────────────────────────────────────────────── */
+    .section-heading {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 4px;
+      margin-top: 0.75rem;
+      background: var(--navy);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      margin: 1rem 0 2.5rem;
+      font-size: 1.05rem;
+      color: var(--gray-text);
+      max-width: 42rem;
+    }
+
+    section {
+      padding: var(--section-pad) 2rem;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Scroll animations ─────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SECTION 1: Hero ─────────────────────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+    }
+
+    .hero__eyebrow {
+      margin: 0 0 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    .hero__title {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero__subtitle {
+      margin: 0 auto;
+      max-width: 36rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+    }
+
+    /* Roadmap timeline */
+    .roadmap-section {
+      background: var(--gray-bg);
+      padding: var(--section-pad) 2rem;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .roadmap::before {
+      content: "";
+      position: absolute;
+      top: 2rem;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--ice) 50%, var(--navy) 100%);
+      border-radius: 2px;
+      z-index: 0;
+    }
+
+    .phase-card {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem 1.25rem;
+      cursor: pointer;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .phase-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .phase-card.is-open {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .phase-card__indicator {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 50%;
+      border: 3px solid var(--ice);
+      transition: transform 0.5s ease, background var(--transition);
+    }
+
+    .phase-card.is-open .phase-card__indicator {
+      transform: scale(1.1);
+      background: var(--ice);
+      color: var(--navy);
+    }
+
+    .phase-card__title {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy);
+    }
+
+    .phase-card__toggle {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gray-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .phase-card__body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .phase-card.is-open .phase-card__body {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    .phase-card__workstream {
+      margin-bottom: 0.85rem;
+    }
+
+    .phase-card__workstream:last-child {
+      margin-bottom: 0;
+    }
+
+    .phase-card__workstream-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .phase-card__list {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      line-height: 1.5;
+    }
+
+    .phase-card__list li { margin-bottom: 0.4rem; }
+
+    /* ── SECTION 2: Workflow ───────────────────────────────────────────── */
+    .workflow-section {
+      background: var(--white);
+    }
+
+    .workflow-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--gray-bg);
+      border-radius: var(--radius);
+      list-style: none;
+    }
+
+    .workflow-legend li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray-text);
+    }
+
+    .workflow-legend__dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .workflow-legend__dot--ai { background: #003d4c; }
+    .workflow-legend__dot--assisted { background: #00778b; }
+    .workflow-legend__dot--bd { background: #e85a52; }
+
+    .workflow-legend__escalation {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 12px solid #2563eb;
+    }
+
+    /* Vertical flowchart with side-by-side branches */
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flow-node {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      border-left: 5px solid;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .flow-node:hover {
+      transform: translateX(4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .flow-node--ai { border-left-color: #003d4c; }
+    .flow-node--assisted { border-left-color: #00778b; }
+    .flow-node--bd { border-left-color: #e85a52; }
+
+    .flow-node--optional {
+      border-left-style: dashed;
+      opacity: 0.95;
+    }
+
+    .flow-node--alt {
+      border-left-color: #003d4c;
+      background: #f8fbfc;
+    }
+
+    .flow-node__badge {
+      display: inline-block;
+      margin-bottom: 0.35rem;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      color: var(--white);
+    }
+
+    .flow-node--ai .flow-node__badge { background: #003d4c; }
+    .flow-node--assisted .flow-node__badge { background: #00778b; }
+    .flow-node--bd .flow-node__badge { background: #e85a52; }
+
+    .flow-node__step {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gray-text);
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flow-node__title {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .flow-node__desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.5;
+    }
+
+    .flow-vconnector {
+      width: 2px;
+      height: 2rem;
+      background: linear-gradient(180deg, var(--ice), var(--navy));
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    .flow-decision {
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--navy);
+      background: rgba(202, 220, 252, 0.4);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    /* Two pathways side by side at branch points */
+    .flow-fork {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin: 0.5rem 0;
+    }
+
+    .flow-fork__path {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 1rem;
+      background: var(--gray-bg);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+    }
+
+    .flow-fork__content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .flow-fork__path--bypass {
+      border-style: dashed;
+      border-color: #00778b;
+      background: rgba(0, 119, 139, 0.04);
+    }
+
+    .flow-fork__path--bypass .flow-bypass {
+      flex: 1;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      min-height: 0;
+      margin: 0;
+    }
+
+    .flow-fork__path--bypass .flow-bypass .flow-node {
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-fork__label {
+      width: 100%;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      text-align: center;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .flow-fork__path .flow-node {
+      width: 100%;
+    }
+
+    .flow-fork__path .flow-vconnector {
+      height: 1.25rem;
+    }
+
+    .flow-fork__divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gray-text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .flow-bypass {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 5rem;
+      padding: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      font-style: italic;
+      text-align: center;
+      color: #00778b;
+      border: 2px dashed #00778b;
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .flow-merge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .flow-merge__label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin: 0.15rem 0 0.35rem;
+    }
+
+    /* ── SECTION 3: Signal Scorer ──────────────────────────────────────── */
+    .scorer-section {
+      background: var(--gray-bg);
+    }
+
+    .scorer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .scorer-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .dimension {
+      margin-bottom: 1.75rem;
+    }
+
+    .dimension__label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .dimension__max {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gray-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pill-group input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .pill-group label {
+      display: block;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-text);
+      background: var(--gray-bg);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill-group label:hover {
+      background: var(--ice);
+      color: var(--navy);
+    }
+
+    .pill-group input:checked + label {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .pill-group label .pill-points {
+      float: right;
+      font-weight: 600;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .pill-strength {
+      display: inline-block;
+      margin-right: 0.35rem;
+      padding: 0.05rem 0.35rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      background: rgba(30, 39, 97, 0.08);
+      color: var(--navy);
+    }
+
+    .dimension__note {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--gray-text);
+      margin: -0.25rem 0 0.75rem;
+    }
+
+    .score-range {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      margin: -0.75rem 0 1rem;
+    }
+
+    .tier-ref {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+
+    .tier-ref__item {
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      border: 1px solid var(--gray-border);
+    }
+
+    .tier-ref__item--t1 { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .tier-ref__item--t2 { background: var(--white); border-color: var(--navy); }
+    .tier-ref__item--t3 { background: #fff3f2; border-color: #fecaca; }
+
+    .tier-ref__score {
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .tier-ref__title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    /* BD Upskilling framework table (Slide 5) */
+    .upskill-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .upskill-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background: var(--white);
+    }
+
+    .upskill-table th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .upskill-table td {
+      padding: 1.1rem 1.25rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--gray-border);
+      color: var(--gray-text);
+      line-height: 1.55;
+    }
+
+    .upskill-table tr:last-child td { border-bottom: none; }
+
+    .upskill-table td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      width: 22%;
+      background: var(--gray-bg);
+    }
+
+    .upskill-callout {
+      padding: 1.25rem 1.5rem;
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    .dimension.is-hidden { display: none; }
+
+    .scorer-result {
+      position: sticky;
+      top: 88px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .score-ring {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .score-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .score-ring__track {
+      fill: none;
+      stroke: var(--gray-border);
+      stroke-width: 10;
+    }
+
+    .score-ring__fill {
+      fill: none;
+      stroke: var(--navy);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 502.65;
+      stroke-dashoffset: 502.65;
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+    }
+
+    .score-ring__value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring__number {
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+
+    .score-ring__of {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      margin-top: 0.25rem;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .tier-badge--neutral {
+      background: var(--gray-border);
+      color: var(--gray-text);
+    }
+
+    .tier-badge--tier1 { background: rgba(34, 197, 94, 0.15); color: #15803d; }
+    .tier-badge--tier2 { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+    .tier-badge--tier3 { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+
+    .score-action {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.55;
+      margin: 0 0 1.5rem;
+      min-height: 3rem;
+    }
+
+    .btn-reset {
+      padding: 0.65rem 1.75rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: transparent;
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-reset:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ── SECTION 4: BD Playbook ────────────────────────────────────────── */
+    .playbook-section {
+      background: var(--white);
+    }
+
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .playbook-card {
+      background: var(--gray-bg);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .playbook-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      background: var(--white);
+    }
+
+    .playbook-card__icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .playbook-card__title {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .playbook-card__list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      line-height: 1.55;
+    }
+
+    .playbook-card__list li { margin-bottom: 0.35rem; }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .metric-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .metric-box__value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ice);
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-box__label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
+    .metrics-heading {
+      margin: 0 0 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* ── Footer ────────────────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+    }
+
+    /* ── Responsive ────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .site-nav { padding: 0 1rem; }
+      .nav-toggle { display: block; }
+
+      .site-nav__links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-border);
+        padding: 0.5rem 0;
+      }
+
+      .site-nav__links.is-open { display: flex; }
+      .site-nav__links a { padding: 0.75rem 1.5rem; display: block; }
+
+      section { padding: 60px 1.25rem; }
+      .hero { padding: 4rem 1.25rem 3.5rem; }
+
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+
+      .roadmap::before { display: none; }
+
+      .flow-fork {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .flow-fork__divider {
+        padding: 0.25rem 0;
+      }
+
+      .scorer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scorer-result {
+        position: static;
+      }
+
+      .playbook-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tier-ref {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .upskill-table td:first-child {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#overview" class="site-nav__brand">AI Market Intelligence</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="site-nav__links" id="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#scorer">Signal Scorer</a></li>
+      <li><a href="#playbook">BD Playbook</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       SECTION 1 — Overview
+       ═══════════════════════════════════════════════════════════════════ -->
+  <header class="hero" id="overview">
+    <p class="hero__eyebrow reveal">AI Market Intelligence Initiative</p>
+    <h1 class="hero__title reveal">AI-Enabled Market Intelligence</h1>
+    <p class="hero__subtitle reveal">
+      Turning market signals into Member-ready opportunities — faster and more consistently.
+    </p>
+  </header>
+
+  <div class="roadmap-section">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">Three-Phase Implementation Roadmap</h2>
+      <p class="section-subtitle reveal">Key decision areas across strategy, workflow design, and adoption — click each phase to expand.</p>
+
+      <div class="roadmap">
+        <article class="phase-card reveal" data-phase="1" tabindex="0" role="button" aria-expanded="false">
+          <div class="phase-card__indicator">1</div>
+          <h3 class="phase-card__title">Strategy &amp; Prerequisites</h3>
+          <span class="phase-card__toggle">Click to expand</span>
+          <div class="phase-card__body">
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Define the fundamental parameters</h4>
+              <ul class="phase-card__list">
+                <li>Identify priority market signals (e.g., funding, M&amp;A, leadership changes, litigation)</li>
+                <li>Establish prioritization methodology and escalation criteria for quality opportunities</li>
+                <li>Align on report output for BD and Members</li>
+              </ul>
+            </div>
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Determine intelligence inputs</h4>
+              <ul class="phase-card__list">
+                <li>Select data sources based on Claude integration feasibility and importance</li>
+                <li>Define monitoring coverage and maintain repository of client and target accounts</li>
+              </ul>
+            </div>
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Establish delivery &amp; distribution</h4>
+              <ul class="phase-card__list">
+                <li>Set delivery cadence (e.g., daily, weekly, or real-time alerts)</li>
+                <li>Define distribution model, including BD's role in signal curation</li>
+                <li>Determine next-step action for outreach to client (e.g., call, email, in-person meeting)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="phase-card reveal" data-phase="2" tabindex="0" role="button" aria-expanded="false">
+          <div class="phase-card__indicator">2</div>
+          <h3 class="phase-card__title">Design &amp; Build</h3>
+          <span class="phase-card__toggle">Click to expand</span>
+          <div class="phase-card__body">
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Map end-to-end workflow</h4>
+              <ul class="phase-card__list">
+                <li>Define the process from signal detection to partner action</li>
+                <li>Clarify ownership and decision points throughout the workflow for BD and Members</li>
+              </ul>
+            </div>
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Integrate data and firm knowledge</h4>
+              <ul class="phase-card__list">
+                <li>Configure integration with market intelligence platforms</li>
+                <li>Build connections to firm systems by integrating Salesforce client accounts, target account lists, and existing relationship mapping</li>
+              </ul>
+            </div>
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Develop intelligence model</h4>
+              <ul class="phase-card__list">
+                <li>Design prompt &amp; output design of how Claude formats signals for consumption</li>
+                <li>Configure prioritization methodology and escalation criteria</li>
+                <li>Validate signal accuracy and output quality before roll-out to Members</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="phase-card reveal" data-phase="3" tabindex="0" role="button" aria-expanded="false">
+          <div class="phase-card__indicator">3</div>
+          <h3 class="phase-card__title">Launch &amp; Adoption</h3>
+          <span class="phase-card__toggle">Click to expand</span>
+          <div class="phase-card__body">
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Upskill the BD team</h4>
+              <ul class="phase-card__list">
+                <li>Establish a consistent review process for validating and prioritizing quality opportunities</li>
+                <li>Define ownership for reviewing and distributing intelligence within BD team</li>
+                <li>Curate high-priority lists for Member distribution, focused on actionable signals</li>
+              </ul>
+            </div>
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Enable Member action</h4>
+              <ul class="phase-card__list">
+                <li>Reinforce adoption through training, change management, and ongoing BD support</li>
+                <li>Deliver Member-relevant reports with relationship context and next steps</li>
+                <li>Develop standardized outreach collateral (e.g., email templates and talking points)</li>
+              </ul>
+            </div>
+            <div class="phase-card__workstream">
+              <h4 class="phase-card__workstream-title">Capture feedback &amp; scale</h4>
+              <ul class="phase-card__list">
+                <li>Capture feedback to refine logic and sources</li>
+                <li>Measure Member outreach activity via qualified interaction tracking</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       SECTION 2 — Workflow
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="workflow-section" id="workflow">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">End-to-End Signal Workflow</h2>
+      <p class="section-subtitle reveal">Key decision points that determine how signals are prioritized and routed — including optional BD refinement (Step 4) and a direct-to-Member path (Step 8b).</p>
+
+      <ul class="workflow-legend reveal" aria-label="Workflow legend">
+        <li><span class="workflow-legend__dot workflow-legend__dot--ai"></span> AI-led</li>
+        <li><span class="workflow-legend__dot workflow-legend__dot--assisted"></span> AI-assisted</li>
+        <li><span class="workflow-legend__dot workflow-legend__dot--bd"></span> BD-led</li>
+        <li><span class="workflow-legend__escalation" aria-hidden="true"></span> Escalation to BD Manager</li>
+      </ul>
+
+      <div class="flowchart reveal">
+
+        <!-- Steps 1–2 -->
+        <article class="flow-node flow-node--ai">
+          <span class="flow-node__step">Step 1</span>
+          <span class="flow-node__badge">AI-led</span>
+          <h3 class="flow-node__title">Scan the market for signals</h3>
+          <p class="flow-node__desc">Claude scrapes recent events for relevant market signals across target accounts</p>
+        </article>
+        <div class="flow-vconnector" aria-hidden="true"></div>
+
+        <article class="flow-node flow-node--ai">
+          <span class="flow-node__step">Step 2</span>
+          <span class="flow-node__badge">AI-led</span>
+          <h3 class="flow-node__title">Map signals and qualify opportunities</h3>
+          <p class="flow-node__desc">Match signals to firm relationships, accounts, and custom Member mappings; layer in deal history, practice-area fit, and relationship context to qualify each opportunity</p>
+        </article>
+        <div class="flow-vconnector" aria-hidden="true"></div>
+
+        <!-- Branch point 1 -->
+        <aside class="flow-decision">Who owns prioritization? Should Claude pre-prioritize before BD to improve efficiency?</aside>
+
+        <article class="flow-node flow-node--assisted">
+          <span class="flow-node__step">Step 3</span>
+          <span class="flow-node__badge">AI-assisted</span>
+          <h3 class="flow-node__title">Claude applies the framework</h3>
+          <p class="flow-node__desc">Claude ranks opportunities end-to-end based on the prioritization logic</p>
+        </article>
+        <div class="flow-vconnector" aria-hidden="true"></div>
+
+        <div class="flow-fork" aria-label="Branch: optional BD refinement">
+          <div class="flow-fork__path">
+            <span class="flow-fork__label">Path A · With BD refinement</span>
+            <article class="flow-node flow-node--bd flow-node--optional">
+              <span class="flow-node__step">Step 4 · Optional</span>
+              <span class="flow-node__badge">BD-led</span>
+              <h3 class="flow-node__title">BD refines the prioritization</h3>
+              <p class="flow-node__desc">BD adjusts the ranking with relationship and conflict judgment</p>
+            </article>
+          </div>
+          <div class="flow-fork__divider" aria-hidden="true">or</div>
+          <div class="flow-fork__path flow-fork__path--bypass">
+            <span class="flow-fork__label">Path B · Skip optional review</span>
+            <div class="flow-bypass">Proceed directly from Step 3 to Step 5 — BD refinement not required</div>
+          </div>
+        </div>
+
+        <div class="flow-merge">
+          <div class="flow-vconnector" aria-hidden="true"></div>
+          <span class="flow-merge__label">Paths merge at Step 5</span>
+          <div class="flow-vconnector" aria-hidden="true"></div>
+        </div>
+
+        <article class="flow-node flow-node--assisted">
+          <span class="flow-node__step">Step 5</span>
+          <span class="flow-node__badge">AI-assisted</span>
+          <h3 class="flow-node__title">Generate the ranked opportunity slate</h3>
+          <p class="flow-node__desc">Produce a scored, ranked list of opportunities per the framework owner's logic</p>
+        </article>
+        <div class="flow-vconnector" aria-hidden="true"></div>
+
+        <!-- Branch point 2 -->
+        <aside class="flow-decision">Under what circumstances, if any, is BD review not required?</aside>
+
+        <article class="flow-node flow-node--assisted">
+          <span class="flow-node__step">Step 6</span>
+          <span class="flow-node__badge">AI-assisted · ▲ Escalation</span>
+          <h3 class="flow-node__title">Identify the recommended next step</h3>
+          <p class="flow-node__desc">Pair each opportunity with a suggested Member action (e.g., call, email or meeting) and the relationship context behind it</p>
+        </article>
+        <div class="flow-vconnector" aria-hidden="true"></div>
+
+        <aside class="flow-decision">Who is target user of tool?</aside>
+
+        <!-- Branch: 6→7→8a→9  OR  6→8b→9 -->
+        <div class="flow-fork" aria-label="Branch after Step 6">
+          <div class="flow-fork__path">
+            <div class="flow-fork__content">
+              <article class="flow-node flow-node--bd">
+                <span class="flow-node__step">Step 7</span>
+                <span class="flow-node__badge">BD-led · ▲ Escalation</span>
+                <h3 class="flow-node__title">Validate and finalize the slate for Member review</h3>
+                <p class="flow-node__desc">BD reviews rankings, source accuracy, and relationship / conflict fit, while ensuring opportunities are consistent in quality across pipeline</p>
+              </article>
+              <div class="flow-vconnector" aria-hidden="true"></div>
+              <article class="flow-node flow-node--bd">
+                <span class="flow-node__step">Step 8a</span>
+                <span class="flow-node__badge">BD-led</span>
+                <h3 class="flow-node__title">BD sends brief to Member</h3>
+                <p class="flow-node__desc">BD pushes the curated shortlist and next steps to the Member</p>
+              </article>
+            </div>
+          </div>
+          <div class="flow-fork__divider" aria-hidden="true">or</div>
+          <div class="flow-fork__path flow-fork__path--bypass">
+            <div class="flow-fork__content">
+              <div class="flow-bypass">
+                <article class="flow-node flow-node--ai flow-node--alt">
+                  <span class="flow-node__step">Step 8b</span>
+                  <span class="flow-node__badge">AI-led</span>
+                  <h3 class="flow-node__title">Send report to Member directly</h3>
+                  <p class="flow-node__desc">Report sent straight to the Member — no BD gate (bypasses Step 7)</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-merge">
+          <div class="flow-vconnector" aria-hidden="true"></div>
+          <span class="flow-merge__label">Both paths converge at Step 9</span>
+          <div class="flow-vconnector" aria-hidden="true"></div>
+        </div>
+
+        <article class="flow-node flow-node--ai">
+          <span class="flow-node__step">Step 9</span>
+          <span class="flow-node__badge">AI-led</span>
+          <h3 class="flow-node__title">Member acts &amp; records the outcome</h3>
+          <p class="flow-node__desc">Member runs the recommended outreach; the qualified interaction is captured in Salesforce to refine future prioritization</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       SECTION 3 — Signal Scorer
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="scorer-section" id="scorer">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">Score a Market Signal</h2>
+      <p class="section-subtitle reveal">Illustrative scoring methodology (0–100 points). Select signal characteristics using the point ranges from the framework — score and tier update instantly.</p>
+
+      <div class="scorer-grid">
+        <form class="scorer-form reveal" id="scorer-form" onsubmit="return false;">
+
+          <!-- Dimension 1: Legal opportunity potential -->
+          <fieldset class="dimension" id="dim1">
+            <span class="dimension__label">Legal Opportunity Potential</span>
+            <span class="dimension__max">Max 45 points</span>
+            <div class="pill-group">
+              <input type="radio" name="dim1" id="d1a" data-min="31" data-max="45">
+              <label for="d1a"><span class="pill-strength">Strong</span>Direct legal mandate (e.g., M&amp;A, board change, IPO) <span class="pill-points">≥31 pts</span></label>
+              <input type="radio" name="dim1" id="d1b" data-min="16" data-max="30">
+              <label for="d1b"><span class="pill-strength">Moderate</span>Possible legal need (e.g., product launch, market expansion) <span class="pill-points">16–30 pts</span></label>
+              <input type="radio" name="dim1" id="d1c" data-min="0" data-max="15">
+              <label for="d1c"><span class="pill-strength">Weak</span>Low legal relevance (e.g., routine earnings, PR) <span class="pill-points">≤15 pts</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Dimension 2: Relationship fit (always applies) -->
+          <fieldset class="dimension" id="dim2">
+            <span class="dimension__label">Relationship Fit</span>
+            <span class="dimension__max">Max 25 points</span>
+            <div class="pill-group">
+              <input type="radio" name="dim2" id="d2a" data-min="21" data-max="25">
+              <label for="d2a"><span class="pill-strength">Strong</span>Member- / BD-designated priority account (anchor client, high-priority whitespace target) <span class="pill-points">≥21 pts</span></label>
+              <input type="radio" name="dim2" id="d2b" data-min="11" data-max="20">
+              <label for="d2b"><span class="pill-strength">Moderate</span>Existing client relationship, not designated as priority account <span class="pill-points">11–20 pts</span></label>
+              <input type="radio" name="dim2" id="d2c" data-min="0" data-max="10">
+              <label for="d2c"><span class="pill-strength">Weak</span>No existing client relationship, no priority designation <span class="pill-points">≤10 pts</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Client type — determines dim 3 vs dim 4 -->
+          <fieldset class="dimension" id="dim-client-type">
+            <span class="dimension__label">Client Type</span>
+            <span class="dimension__max">Determines which dimension applies below</span>
+            <div class="pill-group">
+              <input type="radio" name="clientType" id="ct-existing" value="existing">
+              <label for="ct-existing">Existing client — score Client Quality</label>
+              <input type="radio" name="clientType" id="ct-prospect" value="prospect">
+              <label for="ct-prospect">Potential client — score Strategic Fit</label>
+            </div>
+          </fieldset>
+
+          <!-- Dimension 3: Client quality (existing clients only) -->
+          <fieldset class="dimension" id="dim3">
+            <span class="dimension__label">Client Quality — Existing Clients</span>
+            <span class="dimension__max">Max 30 points · only one of Client Quality or Strategic Fit applies</span>
+            <div class="pill-group">
+              <input type="radio" name="dim3" id="d3a" data-min="18" data-max="30">
+              <label for="d3a"><span class="pill-strength">Strong</span>High realization rate (e.g., &gt;85%) <span class="pill-points">≥18 pts</span></label>
+              <input type="radio" name="dim3" id="d3b" data-min="8" data-max="16">
+              <label for="d3b"><span class="pill-strength">Moderate</span>Moderate realization rate (e.g., 70–85%) <span class="pill-points">8–16 pts</span></label>
+              <input type="radio" name="dim3" id="d3c" data-min="0" data-max="7">
+              <label for="d3c"><span class="pill-strength">Weak</span>Low realization rate (&lt;70%) <span class="pill-points">≤7 pts</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Dimension 4: Strategic fit (prospects only) -->
+          <fieldset class="dimension is-hidden" id="dim4">
+            <span class="dimension__label">Strategic Fit — Potential Clients</span>
+            <span class="dimension__max">Max 25 points · only one of Client Quality or Strategic Fit applies</span>
+            <div class="pill-group">
+              <input type="radio" name="dim4" id="d4a" data-min="18" data-max="25">
+              <label for="d4a"><span class="pill-strength">Strong</span>Priority practice / sector (e.g., life science, tech) <span class="pill-points">≥18 pts</span></label>
+              <input type="radio" name="dim4" id="d4b" data-min="8" data-max="16">
+              <label for="d4b"><span class="pill-strength">Moderate</span>Not priority sector, aligned with other priority goal (e.g., target market for expansion) <span class="pill-points">8–16 pts</span></label>
+              <input type="radio" name="dim4" id="d4c" data-min="0" data-max="7">
+              <label for="d4c"><span class="pill-strength">Weak</span>Outside current growth priorities <span class="pill-points">≤7 pts</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="scorer-result reveal" aria-live="polite" aria-atomic="true">
+          <div class="score-ring">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <circle class="score-ring__track" cx="90" cy="90" r="80"/>
+              <circle class="score-ring__fill" id="score-ring-fill" cx="90" cy="90" r="80"/>
+            </svg>
+            <div class="score-ring__value">
+              <span class="score-ring__number" id="score-number">—</span>
+              <span class="score-ring__of">of 100</span>
+            </div>
+          </div>
+          <p class="score-range" id="score-range"></p>
+          <div class="tier-badge tier-badge--neutral" id="tier-badge">Complete all fields to see your score</div>
+          <p class="score-action" id="score-action">Select values for each scoring dimension to calculate a tier and recommended next action.</p>
+          <button type="button" class="btn-reset" id="btn-reset">Reset</button>
+
+          <div class="tier-ref" aria-label="Tier definitions">
+            <div class="tier-ref__item tier-ref__item--t1">
+              <div class="tier-ref__score">Score ≥ 70</div>
+              <div class="tier-ref__title">Tier 1 — Escalated for Member Review</div>
+              Clear, high-value opportunities. Curated and escalated to relevant Member.
+            </div>
+            <div class="tier-ref__item tier-ref__item--t2">
+              <div class="tier-ref__score">Score 40–69</div>
+              <div class="tier-ref__title">Tier 2 — Review with Judgment</div>
+              Plausible but ambiguous signals. Surfaced to BD for judgment.
+            </div>
+            <div class="tier-ref__item tier-ref__item--t3">
+              <div class="tier-ref__score">Score &lt; 40</div>
+              <div class="tier-ref__title">Tier 3 — Filter Out</div>
+              Low-relevance or noise signals. Filtered out, logged only.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       SECTION 4 — BD Playbook
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="playbook-section" id="playbook">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">Business Development Upskilling Framework</h2>
+      <p class="section-subtitle reveal">Equip BD to use AI and judgment to consistently turn market signals into high-priority, Member-ready opportunities.</p>
+
+      <div class="upskill-table-wrap reveal">
+        <table class="upskill-table">
+          <thead>
+            <tr>
+              <th>Capabilities</th>
+              <th>Proposed Training Content</th>
+              <th>Outcomes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Build foundational AI fluency</td>
+              <td>Develop proficiency navigating the AI workflow, understanding its core capabilities, and applying them to efficiently surface relevant market intelligence.</td>
+              <td>AI workflow streamlines intelligence gathering, increasing BD capacity without compromising quality.</td>
+            </tr>
+            <tr>
+              <td>Prioritize quality opportunities</td>
+              <td>Apply a systematic curation framework to validate, prioritize, and tailor based on relevancy to each Member.</td>
+              <td>Opportunity pipelines are more focused, relevant, and actionable.</td>
+            </tr>
+            <tr>
+              <td>Critically evaluate AI outputs</td>
+              <td>Review AI-generated opportunities to identify hallucinations, validate evidence, refine prompts, and strengthen recommendations using judgment.</td>
+              <td>Confidence in the workflow increases through more reliable, accurate, and trusted intelligence.</td>
+            </tr>
+            <tr>
+              <td>Communicate opportunities that enable Member action</td>
+              <td>Adapt intelligence into Member-ready briefs with a clear rationale and recommended next steps.</td>
+              <td>Clearer, action-oriented recommendations, reducing friction for outreach and increasing Member engagement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote class="upskill-callout reveal">
+        While this initiative focuses on upskilling the BD team, realizing its full value will also require process improvements that define how opportunities are reviewed, prioritized, and distributed.
+      </blockquote>
+
+      <h3 class="metrics-heading reveal" style="margin-top: 3rem;">Key Metrics to Track</h3>
+      <div class="metrics-row reveal">
+        <div class="metric-box">
+          <div class="metric-box__value">--</div>
+          <div class="metric-box__label"># Signals Reviewed / Week</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box__value">--</div>
+          <div class="metric-box__label">% Escalated to Members</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box__value">--</div>
+          <div class="metric-box__label">Member Outreach Rate</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box__value">--</div>
+          <div class="metric-box__label">Qualified Interaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+  Wilson Sonsini · Project Ascend · AI Market Intelligence Initiative
+  </footer>
+
+  <script>
+    /* ── Intersection Observer — scroll reveal animations ──────────────── */
+    (function () {
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    })();
+
+    /* ── Sticky nav: active link on scroll ───────────────────────────── */
+    (function () {
+      const sections = ["overview", "workflow", "scorer", "playbook"];
+      const links = document.querySelectorAll(".site-nav__links a");
+
+      function updateActive() {
+        let current = sections[0];
+        const scrollY = window.scrollY + 100;
+        sections.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollY) current = id;
+        });
+        links.forEach((a) => {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + current);
+        });
+      }
+
+      window.addEventListener("scroll", updateActive, { passive: true });
+      updateActive();
+    })();
+
+    /* ── Mobile nav toggle ───────────────────────────────────────────── */
+    (function () {
+      const toggle = document.getElementById("nav-toggle");
+      const links = document.getElementById("nav-links");
+      toggle.addEventListener("click", () => {
+        const open = links.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open);
+      });
+      links.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => links.classList.remove("is-open"));
+      });
+    })();
+
+    /* ── Phase cards — expand on click ───────────────────────────────── */
+    (function () {
+      const cards = document.querySelectorAll(".phase-card");
+      cards.forEach((card) => {
+        function toggle() {
+          const isOpen = card.classList.toggle("is-open");
+          card.setAttribute("aria-expanded", isOpen);
+          card.querySelector(".phase-card__toggle").textContent =
+            isOpen ? "Click to collapse" : "Click to expand";
+        }
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    })();
+
+    /* ── Signal Scorer — live calculator (PPT point ranges) ──────────── */
+    (function () {
+      const CIRCUMFERENCE = 2 * Math.PI * 80;
+      const form = document.getElementById("scorer-form");
+      const dim3 = document.getElementById("dim3");
+      const dim4 = document.getElementById("dim4");
+      const scoreNumber = document.getElementById("score-number");
+      const scoreRange = document.getElementById("score-range");
+      const ringFill = document.getElementById("score-ring-fill");
+      const tierBadge = document.getElementById("tier-badge");
+      const scoreAction = document.getElementById("score-action");
+      const btnReset = document.getElementById("btn-reset");
+
+      ringFill.style.strokeDasharray = CIRCUMFERENCE;
+
+      function getSelected(name) {
+        return form.querySelector('input[name="' + name + '"]:checked');
+      }
+
+      function rangeFromInput(input) {
+        if (!input) return null;
+        return {
+          min: parseInt(input.dataset.min, 10),
+          max: parseInt(input.dataset.max, 10),
+        };
+      }
+
+      function isProspect() {
+        const ct = getSelected("clientType");
+        return ct && ct.value === "prospect";
+      }
+
+      function updateDimensions() {
+        const prospect = isProspect();
+        dim3.classList.toggle("is-hidden", prospect);
+        dim4.classList.toggle("is-hidden", !prospect);
+        if (prospect) {
+          form.querySelectorAll('input[name="dim3"]').forEach((r) => { r.checked = false; });
+        } else {
+          form.querySelectorAll('input[name="dim4"]').forEach((r) => { r.checked = false; });
+        }
+        calculate();
+      }
+
+      function setRing(score, color) {
+        const offset = CIRCUMFERENCE - (score / 100) * CIRCUMFERENCE;
+        ringFill.style.strokeDashoffset = offset;
+        ringFill.style.stroke = color || "var(--navy)";
+      }
+
+      function calculate() {
+        const d1 = rangeFromInput(getSelected("dim1"));
+        const d2 = rangeFromInput(getSelected("dim2"));
+        const clientType = getSelected("clientType");
+        const prospect = isProspect();
+        const d3or4 = prospect
+          ? rangeFromInput(getSelected("dim4"))
+          : rangeFromInput(getSelected("dim3"));
+
+        const complete = d1 && d2 && clientType && d3or4;
+
+        if (!complete) {
+          scoreNumber.textContent = "—";
+          scoreRange.textContent = "";
+          tierBadge.className = "tier-badge tier-badge--neutral";
+          tierBadge.textContent = "Complete all fields to see your score";
+          scoreAction.textContent =
+            "Select values for each scoring dimension to calculate a tier and recommended next action.";
+          setRing(0, "var(--gray-border)");
+          return;
+        }
+
+        const minTotal = d1.min + d2.min + d3or4.min;
+        const maxTotal = d1.max + d2.max + d3or4.max;
+        const midTotal = Math.round((minTotal + maxTotal) / 2);
+
+        scoreNumber.textContent = midTotal;
+        scoreRange.textContent =
+          minTotal === maxTotal
+            ? "Point total: " + minTotal
+            : "Estimated range: " + minTotal + "–" + maxTotal + " pts (midpoint " + midTotal + ")";
+
+        if (midTotal >= 70) {
+          tierBadge.className = "tier-badge tier-badge--tier1";
+          tierBadge.textContent = "Tier 1 — Escalated for Member Review";
+          scoreAction.textContent =
+            "Clear, high-value opportunity. Curate and escalate to the relevant Member with a full outreach package.";
+          setRing(midTotal, "var(--green)");
+        } else if (midTotal >= 40) {
+          tierBadge.className = "tier-badge tier-badge--tier2";
+          tierBadge.textContent = "Tier 2 — Review with Judgment";
+          scoreAction.textContent =
+            "Plausible but ambiguous signal where relationship or conflict context matters. Surface to BD for judgment before Member escalation.";
+          setRing(midTotal, "var(--yellow)");
+        } else {
+          tierBadge.className = "tier-badge tier-badge--tier3";
+          tierBadge.textContent = "Tier 3 — Filter Out · Log Only";
+          scoreAction.textContent =
+            "Low-relevance or noise signal that does not meet the threshold. Filter out and log only.";
+          setRing(midTotal, "var(--red)");
+        }
+      }
+
+      form.addEventListener("change", (e) => {
+        if (e.target.name === "clientType") updateDimensions();
+        else calculate();
+      });
+
+      btnReset.addEventListener("click", () => {
+        form.reset();
+        dim3.classList.remove("is-hidden");
+        dim4.classList.add("is-hidden");
+        calculate();
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
